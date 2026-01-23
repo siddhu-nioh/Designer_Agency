@@ -22,7 +22,6 @@ const Login = () => {
     setLoading(false);
     
     if (result.success) {
-      // Navigate based on user role
       if (result.user.role === 'admin') {
         navigate('/admin/dashboard');
       } else {
@@ -34,59 +33,56 @@ const Login = () => {
   };
 
   return (
-    <div className="bg-background-light dark:bg-background-dark font-sans min-h-screen flex flex-col relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="fixed inset-0 z-0" style={{
-        background: 'radial-gradient(at 0% 0%, #1e1b4b 0%, transparent 50%), radial-gradient(at 100% 0%, #4c1d95 0%, transparent 50%), radial-gradient(at 100% 100%, #831843 0%, transparent 50%), radial-gradient(at 0% 100%, #1e1b4b 0%, transparent 50%)',
-        backgroundColor: '#0A0A0F'
-      }}>
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuCcZrntpzmP-tn9SOP8X1xCP8Zk44bnmO9wH-brdpvwjXNuasE-iHStksX-PJ6z8p4QNp7Uw5orhlKwMj59wIKUvk0AkRPjPe5Sv57QHtFULw39NrzL-gyClgpPTRm5nRaozrCEQKZc9lMbXcpda7cnw6kzJbuN1GphHSSxn8pknKcv4RURGAWRZDOwANNhHXrSNhVUhsHCdnyBntRDxBpSXRaJJg1etWsbh-s6hg7iLxuUmFGsBoAWaBrmbzwP8pg_6BgT__Vm_io)',
-          filter: 'contrast(170%) brightness(1000%)'
-        }}></div>
-      </div>
+    <div className="bg-black font-sans antialiased text-white min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+      {/* Film grain overlay */}
+      <div className="fixed inset-0 pointer-events-none z-50 opacity-[0.02]" style={{
+        backgroundImage: 'url("https://grains.notion.so/images/grain.png")'
+      }}></div>
 
-      {/* Navigation */}
-      <nav className="relative z-10 w-full px-6 py-8 md:px-12 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-            <div className="w-4 h-4 bg-[#FF622E] rounded-sm transform rotate-45"></div>
-          </div>
-          <span className="text-2xl font-extrabold tracking-tighter text-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>agntix</span>
-        </div>
-      </nav>
+      {/* Gradient blobs */}
+      <div className="fixed top-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-blue-600/20 blur-[150px] pointer-events-none"></div>
+      <div className="fixed bottom-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-purple-600/15 blur-[150px] pointer-events-none"></div>
 
       {/* Main Content */}
-      <main className="relative z-10 flex-grow flex items-center justify-center p-6">
-        <div className="w-full max-w-[480px]">
-          <div className="bg-white/95 dark:bg-[#12121A]/90 backdrop-blur-2xl rounded-2xl shadow-2xl p-8 md:p-12 border border-white/20 dark:border-white/5">
-            <div className="text-center mb-10">
-              <h5 className="text-[#FF622E] font-bold uppercase tracking-widest text-xs mb-3">Welcome Back</h5>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                Client Portal
-              </h2>
-              <p className="mt-3 text-slate-500 dark:text-slate-400 text-sm">
-                Access your project dashboard and files.
-              </p>
+      <div className="relative z-10 w-full max-w-[1440px] px-6 py-12 flex flex-col items-center">
+        {/* Hero Title */}
+        <h1 className="text-6xl md:text-8xl lg:text-[120px] font-black tracking-tighter text-white uppercase text-center mb-8 leading-none select-none">
+          WELCOME<br/>BACK
+        </h1>
+
+        {/* Login Card */}
+        <div className="w-full max-w-lg p-10 rounded-[2rem] shadow-2xl relative" style={{
+          background: 'rgba(255, 255, 255, 0.03)',
+          backdropFilter: 'blur(24px)',
+          border: '1px solid rgba(255, 255, 255, 0.08)'
+        }}>
+          <div className="flex flex-col gap-6">
+            {/* Card Header */}
+            <div className="text-center mb-4">
+              <h2 className="text-xl font-semibold text-white/90">Client Portal</h2>
+              <p className="text-sm text-white/40 mt-1">Access your project dashboard</p>
             </div>
 
+            {/* Error Message */}
             {error && (
-              <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm">
+              <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm">
                 {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Login Form */}
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Email Field */}
               <div className="space-y-2">
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300" htmlFor="email">
+                <label className="block text-xs font-medium uppercase tracking-widest text-white/50 ml-1" htmlFor="email">
                   Email Address
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-white/40">
                     <span className="material-symbols-outlined text-[20px]">mail</span>
                   </span>
                   <input
-                    className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF622E] focus:border-transparent transition-all"
+                    className="w-full pl-12 pr-4 bg-white/5 border border-white/10 rounded-xl py-4 text-white placeholder-white/20 focus:ring-1 focus:ring-[#FF6A2B] focus:border-[#FF6A2B] outline-none transition-all"
                     id="email"
                     type="email"
                     placeholder="name@company.com"
@@ -98,18 +94,17 @@ const Login = () => {
                 </div>
               </div>
 
+              {/* Password Field */}
               <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300" htmlFor="password">
-                    Password
-                  </label>
-                </div>
+                <label className="block text-xs font-medium uppercase tracking-widest text-white/50 ml-1" htmlFor="password">
+                  Password
+                </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-white/40">
                     <span className="material-symbols-outlined text-[20px]">lock</span>
                   </span>
                   <input
-                    className="block w-full pl-11 pr-12 py-3.5 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF622E] focus:border-transparent transition-all"
+                    className="w-full pl-12 pr-12 bg-white/5 border border-white/10 rounded-xl py-4 text-white placeholder-white/20 focus:ring-1 focus:ring-[#FF6A2B] focus:border-[#FF6A2B] outline-none transition-all"
                     id="password"
                     type={showPassword ? 'text' : 'password'}
                     placeholder="••••••••"
@@ -119,7 +114,7 @@ const Login = () => {
                     data-testid="login-password-input"
                   />
                   <button
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-white/40 hover:text-white/60"
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                   >
@@ -130,8 +125,9 @@ const Login = () => {
                 </div>
               </div>
 
+              {/* Submit Button */}
               <button
-                className="group w-full relative overflow-hidden bg-[#FF622E] hover:bg-orange-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-[#FF622E]/25 transition-all flex items-center justify-center gap-2 transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-[#FF6A2B] hover:bg-[#FF824D] text-white font-bold py-5 px-6 rounded-xl transition-all duration-300 shadow-[0_0_30px_rgba(255,106,43,0.3)] mt-8 flex items-center justify-center group uppercase tracking-widest text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 type="submit"
                 disabled={loading}
                 data-testid="login-submit-button"
@@ -140,44 +136,42 @@ const Login = () => {
                   <Loader size="small" />
                 ) : (
                   <>
-                    <span>Login to Portal</span>
-                    <span className="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    Login to Portal
+                    <span className="material-symbols-outlined ml-2 text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
                   </>
                 )}
               </button>
             </form>
 
-            <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
-              Not a client yet?{' '}
-              <Link to="/signup" className="font-bold text-[#FF622E] hover:underline">
-                Start a Project
-              </Link>
-            </p>
+            {/* Test Credentials */}
+            <div className="p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl mt-6">
+              <p className="text-xs text-blue-400 font-semibold mb-2 uppercase tracking-widest">Test Credentials:</p>
+              <p className="text-xs text-white/60">Client: test@client.com / password123</p>
+              <p className="text-xs text-white/60">Admin: admin@agntix.com / password123</p>
+            </div>
 
-            <div className="mt-6 p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
-              <p className="text-xs text-blue-400 font-semibold mb-2">Test Credentials:</p>
-              <p className="text-xs text-slate-300">Client: test@client.com / password123</p>
-              <p className="text-xs text-slate-300">Admin: admin@agntix.com / password123</p>
+            {/* Signup Link */}
+            <div className="flex flex-col items-center gap-4 mt-8 pt-6 border-t border-white/10">
+              <p className="text-white/40 text-sm">
+                Not a client yet?{' '}
+                <Link to="/signup" className="text-white hover:text-[#FF6A2B] font-medium transition-colors underline underline-offset-4">
+                  Start a Project
+                </Link>
+              </p>
             </div>
           </div>
         </div>
-      </main>
 
-      <footer className="relative z-10 w-full p-8 text-center">
-        <p className="text-xs text-white/40 tracking-widest uppercase">
-          © 2026 Sid's Agentix Digital Agency. All rights reserved.
-        </p>
-      </footer>
+        {/* Footer Branding */}
+        <div className="mt-12 text-white/20 flex items-center gap-3 select-none">
+          <span className="h-[1px] w-8 bg-white/10"></span>
+          <span className="text-[10px] uppercase tracking-[0.3em] font-bold">Agntix Digital Agency</span>
+          <span className="h-[1px] w-8 bg-white/10"></span>
+        </div>
+      </div>
 
-      {/* Add Material Symbols font */}
-      <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-        rel="stylesheet"
-      />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap"
-        rel="stylesheet"
-      />
+      {/* Material Symbols Font */}
+      <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     </div>
   );
 };
