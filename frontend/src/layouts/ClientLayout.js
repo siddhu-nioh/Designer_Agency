@@ -26,9 +26,9 @@ const ClientLayout = ({ children }) => {
       backgroundColor: '#000000',
       backgroundAttachment: 'fixed'
     }}>
-      <div className="fixed top-0 left-0 w-full h-full pointer-events-none opacity-8 z-50" style={{
+      {/* <div className="fixed top-0 left-0 w-full h-full pointer-events-none opacity-8 z-50" style={{
         backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuBQUFUGDqy4MgUB_XkqHu3CsolmlVM76xzZF9KYMPGxdONOtNjB4mSpgON8gRBs7p7TV30z1QqWL3sDHv89WDnjoNum95tSjXoRi1q_CWjFU5i2_4HPAmr_ZXaJFhk3OECrtP3febcao1zjs9Qy500lJ9fDx0HJkzojnztgLRjKA6WHLSMosSy6gVZeHRGrQW7qulVpg3-NUysmBb7Jc3Qp560YGPRWVvZ_BN9IESX2O1cB45M4MT6qc_9t_wnaDaJ-qFfWuqKm19I)'
-      }}></div>
+      }}></div> */}
 
       <div className="flex h-screen overflow-hidden relative z-10">
         <aside className="w-72 flex-shrink-0 flex flex-col rounded-[2.5rem] overflow-hidden hidden md:flex m-6" style={{
