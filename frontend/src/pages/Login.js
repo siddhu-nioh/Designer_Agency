@@ -165,7 +165,7 @@ const Login = () => {
 
       <footer className="relative z-10 w-full p-8 text-center">
         <p className="text-xs text-white/40 tracking-widest uppercase">
-          © 2024 Agntix Digital Agency. All rights reserved.
+          © 2026 Sid's Agentix Digital Agency. All rights reserved.
         </p>
       </footer>
 

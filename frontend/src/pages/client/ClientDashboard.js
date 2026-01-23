@@ -15,31 +15,42 @@ const ClientDashboard = () => {
     loadData();
   }, []);
 
-  const loadData = async () => {
-    try {
-      const [projectsRes, tasksRes, statsRes] = await Promise.all([
-        projectAPI.getAll(),
-        taskAPI.getAll(),
-        statsAPI.getDashboard()
-      ]);
-
-      setProjects(projectsRes.data);
-      setTasks(tasksRes.data.slice(0, 3)); // Get only first 3 tasks
-      setStats(statsRes.data);
-    } catch (error) {
-      console.error('Error loading dashboard data:', error);
-    } finally {
-      setLoading(false);
+  useEffect(() => {
+    if (!hasLoggedRef.current) {
+      console.log('Dashboard user:', user);
+      hasLoggedRef.current = true;
     }
-  };
+  }, [user]);
+  
+ const loadData = async () => {
+  if (!user) return;
 
-  if (loading) {
-    return (
-      <ClientLayout>
-        <Loader fullScreen />
-      </ClientLayout>
-    );
+  try {
+    const [projectsRes, tasksRes, statsRes] = await Promise.all([
+      projectAPI.getAll(),
+      taskAPI.getAll(),
+      statsAPI.getDashboard()
+    ]);
+
+    setProjects(projectsRes.data || []);
+    setTasks((tasksRes.data || []).slice(0, 3));
+    setStats(statsRes.data || {});
+  } catch (error) {
+    console.error('Dashboard load failed:', error);
+  } finally {
+    setLoading(false);
   }
+};
+
+
+ if (!user) {
+  return (
+    <ClientLayout>
+      <Loader fullScreen />
+    </ClientLayout>
+  );
+}
+
 
   const activeProjects = projects.filter(p => p.status !== 'completed');
 
