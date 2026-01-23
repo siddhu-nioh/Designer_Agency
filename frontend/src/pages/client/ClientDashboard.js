@@ -10,17 +10,13 @@ const ClientDashboard = () => {
   const [tasks, setTasks] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+const hasLoggedRef = useRef(false);
 
  
 
-  useEffect(() => {
-    if (!hasLoggedRef.current) {
-      console.log('Dashboard user:', user);
-      hasLoggedRef.current = true;
-    }
-  }, [user]);
 
- const loadData = async () => {
+
+const loadData = useCallback(async () => {
   if (!user) return;
 
   try {
@@ -38,12 +34,20 @@ const ClientDashboard = () => {
   } finally {
     setLoading(false);
   }
-};
+}, [user]);
 
- useEffect(() => {
-    loadData();
-  }, []);
-  
+useEffect(() => {
+  loadData();
+}, [loadData]);
+
+
+    useEffect(() => {
+    if (!hasLoggedRef.current) {
+      console.log('Dashboard user:', user);
+      hasLoggedRef.current = true;
+    }
+  }, [user]);
+
  if (!user) {
   return (
     <ClientLayout>
