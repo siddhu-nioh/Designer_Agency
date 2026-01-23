@@ -11,9 +11,7 @@ const ClientDashboard = () => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadData();
-  }, []);
+ 
 
   useEffect(() => {
     if (!hasLoggedRef.current) {
@@ -21,7 +19,7 @@ const ClientDashboard = () => {
       hasLoggedRef.current = true;
     }
   }, [user]);
-  
+
  const loadData = async () => {
   if (!user) return;
 
@@ -42,7 +40,10 @@ const ClientDashboard = () => {
   }
 };
 
-
+ useEffect(() => {
+    loadData();
+  }, []);
+  
  if (!user) {
   return (
     <ClientLayout>
